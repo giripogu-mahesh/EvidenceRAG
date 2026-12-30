@@ -1,0 +1,379 @@
+{
+  "k": 5,
+  "summary": {
+    "bm25": {
+      "recall": 0.8157894736842105,
+      "reciprocal_rank": 0.7017543859649122,
+      "ms": 0.5642105263157895
+    },
+    "dense": {
+      "recall": 0.7631578947368421,
+      "reciprocal_rank": 0.6447368421052632,
+      "ms": 47.03421052631579
+    }
+  },
+  "results": {
+    "bm25": [
+      {
+        "case": "direct-optimizer",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.51
+      },
+      {
+        "case": "direct-hardware",
+        "group_ranks": [
+          2
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "ms": 0.44
+      },
+      {
+        "case": "direct-heads",
+        "group_ranks": [
+          null
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "ms": 0.48
+      },
+      {
+        "case": "direct-wq-wv",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 1.25
+      },
+      {
+        "case": "direct-bleu",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.75
+      },
+      {
+        "case": "direct-lora-params",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.64
+      },
+      {
+        "case": "ambig-optimizer",
+        "group_ranks": [
+          1,
+          3
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.24
+      },
+      {
+        "case": "ambig-learning-rate",
+        "group_ranks": [
+          1,
+          2
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.32
+      },
+      {
+        "case": "ambig-dataset",
+        "group_ranks": [
+          1,
+          2
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.31
+      },
+      {
+        "case": "hop-heads-and-lora",
+        "group_ranks": [
+          null,
+          3
+        ],
+        "recall": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "ms": 0.76
+      },
+      {
+        "case": "hop-lora-freeze",
+        "group_ranks": [
+          1,
+          2
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.75
+      },
+      {
+        "case": "hop-data-and-bleu",
+        "group_ranks": [
+          2,
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.81
+      },
+      {
+        "case": "para-optimizer",
+        "group_ranks": [
+          null
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "ms": 0.86
+      },
+      {
+        "case": "para-hardware",
+        "group_ranks": [
+          null
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "ms": 0.47
+      },
+      {
+        "case": "para-wq-wv",
+        "group_ranks": [
+          4
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.25,
+        "ms": 0.89
+      },
+      {
+        "case": "para-bleu",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.6
+      },
+      {
+        "case": "conflict-dropout",
+        "group_ranks": [
+          3,
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.27
+      },
+      {
+        "case": "conflict-warmup",
+        "group_ranks": [
+          4,
+          5
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.25,
+        "ms": 0.18
+      },
+      {
+        "case": "conflict-control",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 0.19
+      }
+    ],
+    "dense": [
+      {
+        "case": "direct-optimizer",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 79.57
+      },
+      {
+        "case": "direct-hardware",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 38.44
+      },
+      {
+        "case": "direct-heads",
+        "group_ranks": [
+          3
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "ms": 37.51
+      },
+      {
+        "case": "direct-wq-wv",
+        "group_ranks": [
+          3
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "ms": 57.72
+      },
+      {
+        "case": "direct-bleu",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 43.46
+      },
+      {
+        "case": "direct-lora-params",
+        "group_ranks": [
+          null
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "ms": 42.08
+      },
+      {
+        "case": "ambig-optimizer",
+        "group_ranks": [
+          1,
+          2
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 34.48
+      },
+      {
+        "case": "ambig-learning-rate",
+        "group_ranks": [
+          1,
+          2
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 32.96
+      },
+      {
+        "case": "ambig-dataset",
+        "group_ranks": [
+          2,
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 42.9
+      },
+      {
+        "case": "hop-heads-and-lora",
+        "group_ranks": [
+          null,
+          3
+        ],
+        "recall": 0.5,
+        "reciprocal_rank": 0.3333333333333333,
+        "ms": 50.1
+      },
+      {
+        "case": "hop-lora-freeze",
+        "group_ranks": [
+          null,
+          null
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "ms": 44.95
+      },
+      {
+        "case": "hop-data-and-bleu",
+        "group_ranks": [
+          null,
+          1
+        ],
+        "recall": 0.5,
+        "reciprocal_rank": 1.0,
+        "ms": 56.66
+      },
+      {
+        "case": "para-optimizer",
+        "group_ranks": [
+          4
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.25,
+        "ms": 55.24
+      },
+      {
+        "case": "para-hardware",
+        "group_ranks": [
+          2
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "ms": 37.78
+      },
+      {
+        "case": "para-wq-wv",
+        "group_ranks": [
+          null
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "ms": 41.2
+      },
+      {
+        "case": "para-bleu",
+        "group_ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 38.63
+      },
+      {
+        "case": "conflict-dropout",
+        "group_ranks": [
+          4,
+          1
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "ms": 53.07
+      },
+      {
+        "case": "conflict-warmup",
+        "group_ranks": [
+          null,
+          1
+        ],
+        "recall": 0.5,
+        "reciprocal_rank": 1.0,
+        "ms": 43.02
+      },
+      {
+        "case": "conflict-control",
+        "group_ranks": [
+          2
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "ms": 63.88
+      }
+    ]
+  }
+}

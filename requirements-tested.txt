@@ -1,0 +1,23 @@
+# Direct versions exercised together on Linux x86-64, Python 3.12 (CPU).
+# Optional constraints file. Example: pip install -r requirements.txt -c requirements-tested.txt
+fastapi==0.141.1
+uvicorn==0.52.1
+python-multipart==0.0.32
+httpx==0.28.1
+pydantic==2.13.4
+pydantic-settings==2.15.0
+pymupdf==1.26.6
+rank-bm25==0.2.2
+numpy==2.3.5
+streamlit==1.69.0
+torch==2.16.0
+transformers==4.57.6
+sentence-transformers==5.7.0
+qdrant-client==1.21.0
+ollama==0.6.5
+openai==3.76.1
+pytest==9.2.0
+ragas==0.4.4
+deepeval==4.3.7
+langchain-community==0.4.2
+mlflow==3.19.0

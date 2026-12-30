@@ -1,0 +1,61 @@
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local corpus and generated indexes
+/data/*
+!/data/raw_pdfs/
+!/data/eval/
+/data/raw_pdfs/*
+!/data/raw_pdfs/.gitkeep
+/data/eval/*
+!/data/eval/dataset.json
+*.pdf
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.faiss
+*.npy
+*.npz
+*.pkl
+*.joblib
+
+# Experiments and debug exports
+.deepeval/
+mlruns/
+mlartifacts/
+*.db*
+*.sqlite*
+*.log
+/*.json
+*.jsonl
+*.zip
+
+# Editors and OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini

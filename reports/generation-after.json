@@ -1,0 +1,60 @@
+{
+  "note": "Three selected smoke cases. Before-run answer text omitted. No LLM judge.",
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "rerank_candidates": 5,
+  "final_top_k": 3,
+  "temperature": 0,
+  "summary": {
+    "retrieval_recall": 1.0,
+    "retrieval_precision": 0.5,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citation_correctness": 1.0,
+    "citation_coverage": 1.0,
+    "answer_correctness": 1.0,
+    "abstention_accuracy": 1.0,
+    "false_abstention_rate": 0.0,
+    "unsafe_answer_rate": 0.0,
+    "error_rate": 0.0,
+    "mean_latency_s": 24.184694272
+  },
+  "cases": [
+    {
+      "id": "direct-optimizer",
+      "question": "What optimizer was used to train the Transformer?",
+      "answer": "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ε = 10^-9 [Attention Is All You Need, p. 7].",
+      "cited_pages": [
+        "[Attention Is All You Need, p. 7]"
+      ],
+      "dropped_claims": 1,
+      "abstention_reason": null,
+      "citation_correctness": 1.0,
+      "fact_coverage": 1.0,
+      "latency_ms": 39222.037107000004
+    },
+    {
+      "id": "direct-hardware",
+      "question": "What hardware was the Transformer trained on?",
+      "answer": "We trained our models on one machine with 8 NVIDIA P100 GPUs [Attention Is All You Need, p. 7].",
+      "cited_pages": [
+        "[Attention Is All You Need, p. 7]"
+      ],
+      "dropped_claims": 1,
+      "abstention_reason": null,
+      "citation_correctness": 1.0,
+      "fact_coverage": 1.0,
+      "latency_ms": 29263.810209999974
+    },
+    {
+      "id": "none-carbon",
+      "question": "What carbon emissions did training the Transformer produce?",
+      "answer": "The corpus does not contain sufficient evidence to answer this question.",
+      "cited_pages": [],
+      "dropped_claims": 0,
+      "abstention_reason": "low_rerank_score",
+      "citation_correctness": null,
+      "fact_coverage": null,
+      "latency_ms": 4068.235499000025
+    }
+  ]
+}

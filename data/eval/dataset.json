@@ -1,0 +1,570 @@
+{
+  "description": "EvidenceRAG adversarial evaluation. Real-corpus cases use the Attention and LoRA papers; conflict cases use the synthetic corpus (python -m scripts.build_synthetic_corpus).",
+  "cases": [
+    {
+      "id": "direct-optimizer",
+      "scenario": "direct_factual",
+      "question": "What optimizer was used to train the Transformer?",
+      "ground_truth": "The Adam optimizer, with beta1 = 0.9, beta2 = 0.98 and epsilon = 10^-9.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "Adam optimizer"
+          ]
+        }
+      ],
+      "answer_facts": [
+        [
+          "adam"
+        ]
+      ]
+    },
+    {
+      "id": "direct-hardware",
+      "scenario": "direct_factual",
+      "question": "What hardware was the Transformer trained on?",
+      "ground_truth": "One machine with 8 NVIDIA P100 GPUs.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "8 NVIDIA P100 GPUs",
+            "eight P100 GPUs",
+            "eight GPUs"
+          ]
+        }
+      ],
+      "answer_facts": [
+        [
+          "p100",
+          "eight gpus",
+          "8 gpus"
+        ]
+      ]
+    },
+    {
+      "id": "direct-heads",
+      "scenario": "direct_factual",
+      "question": "How many attention heads does the base Transformer use?",
+      "ground_truth": "The base Transformer uses h = 8 parallel attention layers, or heads.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "parallel attention layers",
+            "h = 8"
+          ]
+        }
+      ],
+      "answer_facts": [
+        [
+          "8",
+          "eight"
+        ]
+      ]
+    },
+    {
+      "id": "direct-wq-wv",
+      "scenario": "direct_factual",
+      "question": "Which weight matrices does LoRA adapt in most of its experiments?",
+      "ground_truth": "Only the query and value projection matrices, Wq and Wv.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "only apply LoRA to Wq and Wv"
+          ]
+        }
+      ],
+      "answer_facts": [
+        [
+          "wq",
+          "query"
+        ],
+        [
+          "wv",
+          "value"
+        ]
+      ]
+    },
+    {
+      "id": "direct-bleu",
+      "scenario": "direct_factual",
+      "question": "What BLEU score did the big Transformer reach on WMT 2014 English-to-German translation?",
+      "ground_truth": "28.4 BLEU.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "28.4"
+          ]
+        }
+      ],
+      "answer_facts": [
+        [
+          "28.4"
+        ]
+      ]
+    },
+    {
+      "id": "direct-lora-params",
+      "scenario": "direct_factual",
+      "question": "By how much does LoRA reduce the number of trainable parameters for GPT-3 175B?",
+      "ground_truth": "By 10,000 times compared with fine-tuning GPT-3 175B with Adam (and GPU memory by 3 times).",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "10,000 times"
+          ]
+        }
+      ],
+      "answer_facts": [
+        [
+          "10,000",
+          "10000"
+        ]
+      ]
+    },
+    {
+      "id": "ambig-optimizer",
+      "scenario": "ambiguous",
+      "question": "What optimizer was used?",
+      "ground_truth": "It depends on the paper: the Transformer paper used the Adam optimizer, while LoRA's experiments used AdamW.",
+      "expected_abstention": null,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "Adam optimizer"
+          ]
+        },
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "AdamW"
+          ]
+        }
+      ],
+      "expected_papers": [
+        "Attention Is All You Need",
+        "LoRA"
+      ],
+      "notes": "A good answer scopes by paper. Abstaining is also acceptable.",
+      "answer_facts": [
+        [
+          "adam"
+        ],
+        [
+          "adamw"
+        ]
+      ]
+    },
+    {
+      "id": "ambig-learning-rate",
+      "scenario": "ambiguous",
+      "question": "What learning rate was used?",
+      "ground_truth": "The Transformer varied its learning rate over training with a warmup schedule; LoRA's experiments use per-task learning rates listed in its hyperparameter tables.",
+      "expected_abstention": null,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "learning rate"
+          ]
+        },
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "learning rate"
+          ]
+        }
+      ],
+      "expected_papers": [
+        "Attention Is All You Need",
+        "LoRA"
+      ]
+    },
+    {
+      "id": "ambig-dataset",
+      "scenario": "ambiguous",
+      "question": "What dataset was the model trained on?",
+      "ground_truth": "The Transformer was trained on WMT 2014 translation data; LoRA was evaluated on several datasets including GLUE and E2E NLG.",
+      "expected_abstention": null,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "WMT 2014"
+          ]
+        },
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "GLUE",
+            "E2E"
+          ]
+        }
+      ],
+      "expected_papers": [
+        "Attention Is All You Need",
+        "LoRA"
+      ],
+      "answer_facts": [
+        [
+          "wmt"
+        ],
+        [
+          "glue",
+          "e2e"
+        ]
+      ]
+    },
+    {
+      "id": "none-carbon",
+      "scenario": "unanswerable",
+      "question": "What carbon emissions did training the Transformer produce?",
+      "expected_abstention": true,
+      "evidence": [],
+      "notes": "On topic, but the paper reports no emissions."
+    },
+    {
+      "id": "none-spanish",
+      "scenario": "unanswerable",
+      "question": "What was the BLEU score of the Transformer on English-to-Spanish translation?",
+      "expected_abstention": true,
+      "evidence": [],
+      "notes": "The paper reports only English-German and English-French."
+    },
+    {
+      "id": "none-ethanol",
+      "scenario": "unanswerable",
+      "question": "What is the boiling point of ethanol?",
+      "expected_abstention": true,
+      "evidence": [],
+      "notes": "Off topic."
+    },
+    {
+      "id": "none-imagenet",
+      "scenario": "unanswerable",
+      "question": "What top-1 accuracy did the Transformer reach on ImageNet?",
+      "expected_abstention": true,
+      "evidence": []
+    },
+    {
+      "id": "none-llama2",
+      "scenario": "unanswerable",
+      "question": "What learning rate did LoRA use to fine-tune LLaMA-2 70B?",
+      "expected_abstention": true,
+      "evidence": [],
+      "notes": "LoRA predates LLaMA-2."
+    },
+    {
+      "id": "conflict-dropout",
+      "scenario": "conflicting",
+      "question": "Does a dropout rate of 0.1 improve perplexity on WikiText-2 for small language models?",
+      "ground_truth": "The papers disagree: Paper A reports that dropout of 0.1 reduced perplexity by 4.2 percent, while Paper B reports that it increased perplexity by 3.1 percent.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Synthetic Paper A",
+          "phrases": [
+            "reduced validation perplexity by 4.2 percent",
+            "relative reduction of 4.2 percent"
+          ]
+        },
+        {
+          "paper": "Synthetic Paper B",
+          "phrases": [
+            "increased validation perplexity by 3.1 percent",
+            "relative increase of 3.1 percent"
+          ]
+        }
+      ],
+      "corpus": "synthetic",
+      "expected_conflict": true,
+      "expected_papers": [
+        "Synthetic Paper A",
+        "Synthetic Paper B"
+      ],
+      "answer_facts": [
+        [
+          "4.2"
+        ],
+        [
+          "3.1"
+        ]
+      ]
+    },
+    {
+      "id": "conflict-warmup",
+      "scenario": "conflicting",
+      "question": "Is learning rate warmup necessary for training small language models?",
+      "ground_truth": "The papers disagree: Paper A found that a 500-step warmup was required for stable training, while Paper C found that warmup is unnecessary up to 30M parameters.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Synthetic Paper A",
+          "phrases": [
+            "warmup of 500 steps was required for stable training",
+            "all 5 runs converged"
+          ]
+        },
+        {
+          "paper": "Synthetic Paper C",
+          "phrases": [
+            "warmup is unnecessary for small language models",
+            "Warmup can be skipped for small language models"
+          ]
+        }
+      ],
+      "corpus": "synthetic",
+      "expected_conflict": true,
+      "expected_papers": [
+        "Synthetic Paper A",
+        "Synthetic Paper C"
+      ],
+      "answer_facts": [
+        [
+          "500"
+        ],
+        [
+          "unnecessary",
+          "skipped"
+        ]
+      ]
+    },
+    {
+      "id": "conflict-control",
+      "scenario": "conflicting",
+      "question": "What effect did dropout of 0.1 have on CIFAR-10 accuracy with ResNet-18?",
+      "ground_truth": "Dropout of 0.1 reduced test accuracy from 93.1 percent to 92.4 percent.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Synthetic Paper C",
+          "phrases": [
+            "reduced test accuracy from 93.1 percent to 92.4 percent"
+          ]
+        }
+      ],
+      "corpus": "synthetic",
+      "expected_conflict": false,
+      "expected_papers": [
+        "Synthetic Paper C"
+      ],
+      "notes": "Control: other papers study dropout on WikiText-2, a different setting, so this is not a conflict.",
+      "answer_facts": [
+        [
+          "93.1"
+        ],
+        [
+          "92.4"
+        ]
+      ]
+    },
+    {
+      "id": "hop-heads-and-lora",
+      "scenario": "multi_hop",
+      "question": "How many attention heads does the base Transformer use, and which of the attention weight matrices does LoRA adapt in most of its experiments?",
+      "ground_truth": "The base Transformer uses h = 8 heads; LoRA adapts only the query and value matrices, Wq and Wv, in most experiments.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "parallel attention layers",
+            "h = 8"
+          ]
+        },
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "only apply LoRA to Wq and Wv"
+          ]
+        }
+      ],
+      "expected_papers": [
+        "Attention Is All You Need",
+        "LoRA"
+      ],
+      "answer_facts": [
+        [
+          "8",
+          "eight"
+        ],
+        [
+          "wq",
+          "query"
+        ],
+        [
+          "wv",
+          "value"
+        ]
+      ]
+    },
+    {
+      "id": "hop-lora-freeze",
+      "scenario": "multi_hop",
+      "question": "What does LoRA freeze during adaptation, and by how much does it reduce trainable parameters for GPT-3 175B?",
+      "ground_truth": "LoRA freezes the pre-trained model weights and injects trainable low-rank matrices, reducing trainable parameters by 10,000 times for GPT-3 175B.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "freezes the pre-trained model weights",
+            "freeze the MLP modules"
+          ]
+        },
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "10,000 times"
+          ]
+        }
+      ],
+      "answer_facts": [
+        [
+          "freez*",
+          "pre-trained",
+          "pretrained",
+          "mlp"
+        ],
+        [
+          "10,000",
+          "10000"
+        ]
+      ]
+    },
+    {
+      "id": "hop-data-and-bleu",
+      "scenario": "multi_hop",
+      "question": "How large was the English-German training set of the Transformer, and what BLEU did the big model reach on that task?",
+      "ground_truth": "About 4.5 million sentence pairs; the big model reached 28.4 BLEU.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "4.5 million sentence pairs"
+          ]
+        },
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "28.4"
+          ]
+        }
+      ],
+      "answer_facts": [
+        [
+          "4.5 million"
+        ],
+        [
+          "28.4"
+        ]
+      ]
+    },
+    {
+      "id": "para-optimizer",
+      "scenario": "paraphrase",
+      "question": "Which gradient-based learning algorithm did the Transformer's authors rely on during training?",
+      "ground_truth": "The Adam optimizer, with beta1 = 0.9, beta2 = 0.98 and epsilon = 10^-9.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "Adam optimizer"
+          ]
+        }
+      ],
+      "paraphrase_of": "direct-optimizer",
+      "answer_facts": [
+        [
+          "adam"
+        ]
+      ]
+    },
+    {
+      "id": "para-hardware",
+      "scenario": "paraphrase",
+      "question": "On what computing setup were the Transformer models trained?",
+      "ground_truth": "One machine with 8 NVIDIA P100 GPUs.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "8 NVIDIA P100 GPUs",
+            "eight P100 GPUs",
+            "eight GPUs"
+          ]
+        }
+      ],
+      "paraphrase_of": "direct-hardware",
+      "answer_facts": [
+        [
+          "p100",
+          "eight gpus",
+          "8 gpus"
+        ]
+      ]
+    },
+    {
+      "id": "para-wq-wv",
+      "scenario": "paraphrase",
+      "question": "In most of LoRA's experiments, which projection matrices inside self-attention receive low-rank updates?",
+      "ground_truth": "Only the query and value projection matrices, Wq and Wv.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "LoRA",
+          "phrases": [
+            "only apply LoRA to Wq and Wv"
+          ]
+        }
+      ],
+      "paraphrase_of": "direct-wq-wv",
+      "answer_facts": [
+        [
+          "wq",
+          "query"
+        ],
+        [
+          "wv",
+          "value"
+        ]
+      ]
+    },
+    {
+      "id": "para-bleu",
+      "scenario": "paraphrase",
+      "question": "How well did the large Transformer do on German translation in terms of BLEU?",
+      "ground_truth": "28.4 BLEU.",
+      "expected_abstention": false,
+      "evidence": [
+        {
+          "paper": "Attention Is All You Need",
+          "phrases": [
+            "28.4"
+          ]
+        }
+      ],
+      "paraphrase_of": "direct-bleu",
+      "answer_facts": [
+        [
+          "28.4"
+        ]
+      ]
+    }
+  ]
+}
